@@ -15,7 +15,7 @@ datasource db {
 
 model Session {
   id            String    @id
-  shop          String
+  shop          String    @unique
   state         String
   isOnline      Boolean   @default(false)
   scope         String?
@@ -31,4 +31,19 @@ model Session {
   emailVerified Boolean?  @default(false)
   refreshToken        String?
   refreshTokenExpires DateTime?
+  snapshots     Snapshot[]
+}
+
+model Snapshot {
+  id            String    @id @default(uuid())
+  shop          String
+  name          String    // e.g., "Pre-launch backup"
+  description   String?
+  createdAt     DateTime  @default(now())
+  dataJson      String    // JSON string containing all store data
+  snapshotType  String    @default("manual") // manual, auto-daily, auto-hourly
+  fileSize      Int?      // size in bytes
+  session       Session   @relation(fields: [shop], references: [shop])
+  
+  @@index([shop, createdAt])
 }

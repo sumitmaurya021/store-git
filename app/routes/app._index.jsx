@@ -141,30 +141,45 @@ export default function Index() {
   const generateProduct = () => fetcher.submit({}, { method: "POST" });
 
   return (
-    <s-page heading="Shopify app template">
-      <s-button slot="primary-action" onClick={generateProduct}>
-        Generate a product
-      </s-button>
+    <s-page heading="StoreGit - Version Control for Shopify">
+      <s-stack slot="primary-action" direction="inline" gap="base">
+        <s-button onClick={() => shopify.intents.navigate?.("/app/snapshots")} variant="primary">
+          📦 View Snapshots
+        </s-button>
+        <s-button onClick={generateProduct}>
+          Generate a product
+        </s-button>
+      </s-stack>
 
-      <s-section heading="Congrats on creating a new Shopify app 🎉">
+      <s-section heading="StoreGit - Version Control for Your Store 🎉">
         <s-paragraph>
-          This embedded app template uses{" "}
+          StoreGit gives you Git-like version control for your entire Shopify store.
+          Create snapshots, track changes, and restore your store configuration with confidence.
+        </s-paragraph>
+        <s-stack direction="inline" gap="base" style={{ marginTop: '16px' }}>
+          <s-button onClick={() => shopify.intents.navigate?.("/app/snapshots")} variant="primary">
+            🚀 Go to Snapshots Dashboard
+          </s-button>
+        </s-stack>
+      </s-section>
+      
+      <s-section heading="Congrats on setting up StoreGit 🎉">
+        <s-paragraph>
+          This app uses{" "}
           <s-link
             href="https://shopify.dev/docs/apps/tools/app-bridge"
             target="_blank"
           >
             App Bridge
           </s-link>{" "}
-          interface examples like an{" "}
-          <s-link href="/app/additional">additional page in the app nav</s-link>
-          , as well as an{" "}
+          and{" "}
           <s-link
             href="https://shopify.dev/docs/api/admin-graphql"
             target="_blank"
           >
-            Admin GraphQL
+            Admin GraphQL API
           </s-link>{" "}
-          mutation demo, to provide a starting point for app development.
+          to create powerful version control for your store.
         </s-paragraph>
       </s-section>
       <s-section heading="Get started with products">
